@@ -1,1 +1,1282 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shipra &amp; Karan Kumar (#KaShi) — Royal Wedding Invitation | 19 April 2027</title>
 
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Editorial Serif & Royal Indian Heritage Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Montserrat:wght@300;400;500;600&family=Rozha+One&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            velvetObsidian: '#140206',
+            velvetDeep: '#1F030A',
+            velvetMaroon: '#2B050E',
+            wineSurface: '#360612',
+            wineRich: '#480818',
+            wineLight: '#590B1E',
+            crimsonDark: '#7A0E22',
+            crimsonImperial: '#9E1328',
+            crimsonSindoor: '#B8182E',
+            goldDeep: '#9C7222',
+            goldBurnished: '#C89B3C',
+            goldBright: '#E5C169',
+            goldChampagne: '#F3DC9B',
+            goldProse: '#DEC8A2',
+            goldMuted: '#B5986B'
+          },
+          fontFamily: {
+            editorial: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            ceremonial: ['"Cinzel"', 'serif'],
+            hindi: ['"Rozha One"', 'serif'],
+            sans: ['"Montserrat"', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --velvet-obsidian: #140206;
+      --velvet-deep: #1F030A;
+      --wine-surface: #360612;
+      --crimson-imperial: #9E1328;
+      --gold-burnished: #C89B3C;
+      --gold-champagne: #F3DC9B;
+      --gold-prose: #DEC8A2;
+    }
+
+    body {
+      background-color: #140206;
+      background-image:
+        radial-gradient(circle at 18% 12%, rgba(158, 19, 40, 0.24), transparent 46%),
+        radial-gradient(circle at 82% 84%, rgba(122, 14, 34, 0.22), transparent 48%),
+        repeating-linear-gradient(45deg, rgba(200, 155, 60, 0.035) 0px, rgba(200, 155, 60, 0.035) 1px, transparent 1px, transparent 16px);
+      color: #DEC8A2;
+      overflow-x: hidden;
+    }
+
+    /* Royal Velvet & Gold Filigree Frame */
+    .royal-frame {
+      background: linear-gradient(145deg, #2B050E 0%, #190208 52%, #2B050E 100%);
+      box-shadow:
+        inset 0 0 0 1.5px rgba(200, 155, 60, 0.55),
+        inset 0 0 28px rgba(0, 0, 0, 0.72),
+        0 24px 60px rgba(0, 0, 0, 0.75);
+    }
+
+    /* Gold Foil Text */
+    .gold-foil {
+      background: linear-gradient(180deg, #FBF0C9 0%, #E5C169 45%, #B8872A 82%, #F3DC9B 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* Metallic Gold Button */
+    .btn-gold-foil {
+      background: linear-gradient(135deg, #F3DC9B 0%, #D4AF37 50%, #A97D25 100%);
+      color: #1F030A;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 246, 214, 0.65);
+    }
+
+    /* Rotating Gold Mandala */
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .mandala-spin {
+      animation: spinSlow 75s linear infinite;
+    }
+
+    /* Gentle Tassel Sway */
+    @keyframes sway {
+      0%, 100% { transform: rotate(-2.2deg); }
+      50% { transform: rotate(2.2deg); }
+    }
+    .tassel-sway {
+      transform-origin: top center;
+      animation: sway 4.6s ease-in-out infinite;
+    }
+
+    /* 3D Royal Palace Doors Overlay */
+    .door-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      background: radial-gradient(circle at center, #2B050E 0%, #140206 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      transition: opacity 0.85s ease, visibility 0.85s ease;
+    }
+    .door-overlay.is-hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .door-perspective {
+      perspective: 1600px;
+    }
+    .door-leaf {
+      transition: transform 1.25s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+      backface-visibility: hidden;
+    }
+    .door-leaf-left {
+      transform-origin: left center;
+    }
+    .door-leaf-right {
+      transform-origin: right center;
+    }
+    .doors-open .door-leaf-left {
+      transform: rotateY(-125deg);
+    }
+    .doors-open .door-leaf-right {
+      transform: rotateY(125deg);
+    }
+    .doors-open .door-medallion-wrap {
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(0.8);
+    }
+    .door-medallion-wrap {
+      transition: opacity 0.45s ease, transform 0.45s ease;
+    }
+
+    /* Jharokha Arch Card */
+    .jharokha-card {
+      border-radius: 150px 150px 20px 20px;
+    }
+
+    /* Audio Equalizer Bars */
+    @keyframes eqPulse {
+      0%, 100% { height: 4px; }
+      50% { height: 14px; }
+    }
+    .eq-active span:nth-child(1) { animation: eqPulse 0.65s infinite ease-in-out; }
+    .eq-active span:nth-child(2) { animation: eqPulse 0.48s infinite ease-in-out 0.15s; }
+    .eq-active span:nth-child(3) { animation: eqPulse 0.72s infinite ease-in-out 0.08s; }
+
+    /* Scroll Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.75s ease, transform 0.75s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Custom Dark Maroon Select Arrow */
+    select option {
+      background-color: #26040C;
+      color: #F3DC9B;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-goldBurnished/30 selection:text-goldChampagne">
+
+  <!-- Ambient Floating Golden Stardust Canvas -->
+  <canvas id="stardustCanvas" class="fixed inset-0 w-full h-full pointer-events-none z-0"></canvas>
+
+  <!-- =========================================================
+       HTML5 REPEATING SHEHNAI AUDIO PLAYER
+       Place your shehnai.mp3 file in the same folder as index.html
+  ========================================================= -->
+  <audio id="shehnaiAudio" src="shehnai.mp3" loop preload="auto"></audio>
+
+  <!-- =========================================================
+       1. INTERACTIVE 3D ROYAL MAROON & CRIMSON PALACE DOORS
+  ========================================================= -->
+  <div id="doorOverlay" class="door-overlay" role="dialog" aria-modal="true" aria-label="Open Royal Wedding Invitation">
+    <!-- Subtle Rotating Gold Mandala Behind Portal -->
+    <svg class="mandala-spin absolute w-[540px] h-[540px] opacity-[0.09] pointer-events-none" viewBox="0 0 200 200" fill="none">
+      <circle cx="100" cy="100" r="95" stroke="#E5C169" stroke-width="0.7" stroke-dasharray="3 3"/>
+      <circle cx="100" cy="100" r="76" stroke="#C89B3C" stroke-width="0.9"/>
+      <g stroke="#E5C169" stroke-width="0.8">
+        <path d="M100 6 L108 38 L100 58 L92 38 Z"/>
+        <path d="M100 194 L108 162 L100 142 L92 162 Z"/>
+        <path d="M6 100 L38 108 L58 100 L38 92 Z"/>
+        <path d="M194 100 L162 108 L142 100 L162 92 Z"/>
+        <path d="M33 33 L62 50 L72 72 L50 62 Z"/>
+        <path d="M167 167 L138 150 L128 128 L150 138 Z"/>
+        <path d="M167 33 L150 62 L128 72 L138 50 Z"/>
+        <path d="M33 167 L50 138 L72 128 L62 150 Z"/>
+      </g>
+    </svg>
+
+    <div id="doorStage" class="relative z-10 w-full max-w-[400px] sm:max-w-[430px] royal-frame rounded-2xl p-3 sm:p-4 cursor-pointer select-none" title="Tap to open the royal palace doors">
+      <!-- Inner Carved Maroon Portal -->
+      <div class="relative rounded-xl overflow-hidden border-2 border-goldBurnished bg-gradient-to-b from-wineSurface via-velvetMaroon to-velvetDeep shadow-2xl">
+        <div class="relative pt-5 pb-4 px-4">
+          <!-- Gold Filigree Corner Spandrels -->
+          <svg class="absolute inset-x-0 top-0 w-full h-24 pointer-events-none opacity-55" viewBox="0 0 400 100" fill="none">
+            <path d="M12 16 Q46 6 66 36 Q36 46 22 72" stroke="#E5C169" stroke-width="1.6" fill="none"/>
+            <path d="M388 16 Q354 6 334 36 Q364 46 378 72" stroke="#E5C169" stroke-width="1.6" fill="none"/>
+            <circle cx="38" cy="24" r="4" fill="#D4AF37"/>
+            <circle cx="362" cy="24" r="4" fill="#D4AF37"/>
+            <circle cx="20" cy="48" r="2.5" fill="#F3DC9B"/>
+            <circle cx="380" cy="48" r="2.5" fill="#F3DC9B"/>
+          </svg>
+
+          <!-- Top Sacred Invocation -->
+          <p class="relative z-10 text-center font-hindi text-goldChampagne text-base sm:text-lg tracking-wide drop-shadow">
+            ॥ श्री गणेशाय नमः ॥
+          </p>
+
+          <!-- Layered Mughal Archways: Deep Maroon -> Royal Burgundy -> Imperial Crimson -> Burnished Gold -->
+          <div class="relative mt-2.5 mx-auto rounded-t-[160px] rounded-b-lg p-2 bg-wineSurface border-2 border-goldBurnished shadow-inner">
+            <div class="rounded-t-[150px] rounded-b-md p-2 bg-[#5C0A1C] border border-goldBurnished/60">
+              <div class="rounded-t-[140px] rounded-b-md pt-6 pb-3 px-3 bg-crimsonImperial border-2 border-goldBright/85 relative">
+
+                <!-- 3D Double Crimson & Maroon Temple Doors -->
+                <div class="door-perspective relative w-full h-[270px] sm:h-[300px] flex rounded-t-[110px] rounded-b-md overflow-hidden border-2 border-goldChampagne/90 bg-velvetDeep shadow-inner">
+                  <!-- Peek Inside Dark Velvet Text -->
+                  <div class="absolute inset-0 flex flex-col items-center justify-center text-center px-4 bg-gradient-to-b from-wineSurface to-velvetObsidian">
+                    <span class="font-hindi text-goldChampagne text-xl">॥ शुभ विवाह ॥</span>
+                    <span class="font-editorial text-2xl sm:text-3xl font-semibold gold-foil mt-1">Shipra &amp; Karan</span>
+                    <span class="font-sans text-[10px] tracking-[0.26em] uppercase text-goldMuted mt-1">Welcome</span>
+                  </div>
+
+                  <!-- Left Sindoor Crimson & Maroon Door Leaf -->
+                  <div class="door-leaf door-leaf-left relative w-1/2 h-full bg-gradient-to-r from-[#5E0A1B] via-crimsonImperial to-crimsonSindoor border-r border-goldBurnished/85 p-2.5 flex flex-col justify-between z-10">
+                    <!-- Brass Hinges -->
+                    <span class="absolute left-0 top-12 w-2.5 h-6 bg-gradient-to-b from-goldChampagne to-goldDeep rounded-r border border-velvetObsidian"></span>
+                    <span class="absolute left-0 bottom-12 w-2.5 h-6 bg-gradient-to-b from-goldChampagne to-goldDeep rounded-r border border-velvetObsidian"></span>
+                    <!-- Recessed Gold-Bordered Panels -->
+                    <div class="w-full h-[30%] border border-goldBurnished/75 rounded-sm bg-velvetObsidian/25 flex items-center justify-center">
+                      <span class="w-2.5 h-2.5 rounded-full bg-gradient-to-br from-goldChampagne to-goldDeep shadow"></span>
+                    </div>
+                    <div class="w-full h-[30%] border border-goldBurnished/75 rounded-sm bg-velvetObsidian/25 flex items-center justify-center">
+                      <!-- Left Brass Ring Knocker -->
+                      <span class="w-5 h-5 rounded-full border-2 border-goldChampagne shadow-md"></span>
+                    </div>
+                    <div class="w-full h-[30%] border border-goldBurnished/75 rounded-sm bg-velvetObsidian/25 flex items-center justify-center">
+                      <span class="w-2.5 h-2.5 rounded-full bg-gradient-to-br from-goldChampagne to-goldDeep shadow"></span>
+                    </div>
+                  </div>
+
+                  <!-- Right Sindoor Crimson & Maroon Door Leaf -->
+                  <div class="door-leaf door-leaf-right relative w-1/2 h-full bg-gradient-to-l from-[#5E0A1B] via-crimsonImperial to-crimsonSindoor border-l border-goldBurnished/85 p-2.5 flex flex-col justify-between z-10">
+                    <!-- Brass Hinges -->
+                    <span class="absolute right-0 top-12 w-2.5 h-6 bg-gradient-to-b from-goldChampagne to-goldDeep rounded-l border border-velvetObsidian"></span>
+                    <span class="absolute right-0 bottom-12 w-2.5 h-6 bg-gradient-to-b from-goldChampagne to-goldDeep rounded-l border border-velvetObsidian"></span>
+                    <!-- Recessed Gold-Bordered Panels -->
+                    <div class="w-full h-[30%] border border-goldBurnished/75 rounded-sm bg-velvetObsidian/25 flex items-center justify-center">
+                      <span class="w-2.5 h-2.5 rounded-full bg-gradient-to-br from-goldChampagne to-goldDeep shadow"></span>
+                    </div>
+                    <div class="w-full h-[30%] border border-goldBurnished/75 rounded-sm bg-velvetObsidian/25 flex items-center justify-center">
+                      <!-- Right Brass Ring Knocker -->
+                      <span class="w-5 h-5 rounded-full border-2 border-goldChampagne shadow-md"></span>
+                    </div>
+                    <div class="w-full h-[30%] border border-goldBurnished/75 rounded-sm bg-velvetObsidian/25 flex items-center justify-center">
+                      <span class="w-2.5 h-2.5 rounded-full bg-gradient-to-br from-goldChampagne to-goldDeep shadow"></span>
+                    </div>
+                  </div>
+
+                  <!-- CENTERED CIRCULAR GOLD MEDALLION (COMPACT #KaShi LOGO + CONTAINED DATE) -->
+                  <div class="door-medallion-wrap absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-20 pointer-events-none">
+                    <div class="w-28 h-28 sm:w-32 sm:h-32 rounded-full box-border p-3 bg-gradient-to-b from-wineSurface via-velvetMaroon to-velvetObsidian border-2 border-goldChampagne shadow-[0_0_28px_rgba(0,0,0,0.8),inset_0_0_0_2px_rgba(200,155,60,0.45)] flex flex-col items-center justify-center text-center overflow-hidden">
+                      <!-- Tiny Gold Lotus Crown -->
+                      <svg class="w-3.5 h-2 mb-0.5 shrink-0" viewBox="0 0 40 20" fill="none">
+                        <path d="M20 2 C23 8 23 14 20 18 C17 14 17 8 20 2Z" fill="#F3DC9B"/>
+                        <path d="M20 18 C12 16 8 11 10 6 C15 9 18 13 20 18Z" fill="#C89B3C"/>
+                        <path d="M20 18 C28 16 32 11 30 6 C25 9 22 13 20 18Z" fill="#C89B3C"/>
+                      </svg>
+
+                      <!-- Compact Sculptural #KaShi SVG Logo (max-w 68px mobile / 76px desktop) -->
+                      <svg class="w-[68px] sm:w-[76px] h-auto shrink-0" viewBox="0 0 180 54" fill="none" aria-label="#KaShi Logo">
+                        <defs>
+                          <linearGradient id="doorGoldGrad" x1="0" y1="0" x2="180" y2="54" gradientUnits="userSpaceOnUse">
+                            <stop offset="0%" stop-color="#F6E2A8"/>
+                            <stop offset="50%" stop-color="#D4AF37"/>
+                            <stop offset="100%" stop-color="#9A7122"/>
+                          </linearGradient>
+                        </defs>
+                        <path d="M24 11 H156" stroke="url(#doorGoldGrad)" stroke-width="2" stroke-linecap="round"/>
+                        <polygon points="90,3 94,7 90,11 86,7" fill="#F6E2A8"/>
+                        <text x="90" y="41" text-anchor="middle" fill="url(#doorGoldGrad)" font-family="Cormorant Garamond, Georgia, serif" font-size="32" font-weight="700" letter-spacing="1">#KaShi</text>
+                      </svg>
+
+                      <!-- Fine Divider -->
+                      <div class="w-8 h-[1px] bg-gradient-to-r from-transparent via-goldChampagne/80 to-transparent my-1 shrink-0"></div>
+
+                      <!-- Crisp Cinzel Date Safely Inside Circle -->
+                      <span class="font-ceremonial text-[0.52rem] sm:text-[0.58rem] font-semibold tracking-[0.12em] text-goldChampagne uppercase leading-none whitespace-nowrap">
+                        19 • 04 • 2027
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Open Royal Invitation Button -->
+          <div class="mt-4 text-center">
+            <button id="openDoorsBtn" type="button" class="btn-gold-foil inline-flex items-center gap-2 px-6 py-2.5 rounded-full font-sans text-[11px] font-semibold tracking-[0.2em] uppercase hover:scale-[1.03] active:scale-[0.98] transition">
+              <span>Open Royal Invitation</span>
+            </button>
+            <p class="mt-2 font-editorial italic text-goldProse/85 text-sm">
+              Shipra &amp; Karan Kumar • Shubh Vivah
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       2. STICKY TRANSLUCENT MAROON NAVIGATION BAR
+  ========================================================= -->
+  <header class="sticky top-0 z-50 border-b border-goldBurnished/40 shadow-xl" style="background: rgba(22, 3, 8, 0.92); backdrop-filter: blur(12px);">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <!-- Compact #KaShi Crest Emblem -->
+      <a href="#invitation" class="flex items-center gap-2.5 group">
+        <span class="w-8 h-8 rounded-full border border-goldBurnished/80 bg-gradient-to-b from-crimsonImperial to-wineSurface flex items-center justify-center text-goldChampagne font-ceremonial text-[11px] font-bold shadow">
+          K·S
+        </span>
+        <span class="font-editorial text-xl font-semibold tracking-wider gold-foil">#KaShi</span>
+      </a>
+
+      <!-- Desktop Links (No Photo Gallery / Memories) -->
+      <nav class="hidden md:flex items-center gap-6 font-sans text-[11px] font-medium tracking-[0.18em] uppercase text-goldProse">
+        <a href="#invitation" class="hover:text-goldChampagne transition">Invitation</a>
+        <a href="#countdown" class="hover:text-goldChampagne transition">Countdown</a>
+        <a href="#festivities" class="hover:text-goldChampagne transition">Festivities</a>
+        <a href="#venue" class="hover:text-goldChampagne transition">Venue</a>
+        <a href="#rsvp" class="hover:text-goldChampagne transition">RSVP</a>
+        <button id="replayDoorsNavBtn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border border-goldBurnished/65 text-goldChampagne hover:bg-crimsonDark/40 transition">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+          </svg>
+          <span>Replay Doors</span>
+        </button>
+      </nav>
+
+      <!-- Mobile Menu Button -->
+      <button id="mobileMenuBtn" type="button" class="md:hidden p-2 rounded-lg border border-goldBurnished/55 text-goldChampagne" aria-label="Toggle navigation menu">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile Drawer -->
+    <div id="mobileMenu" class="hidden md:hidden bg-velvetMaroon border-t border-goldBurnished/35 px-6 py-4 space-y-3 font-sans text-xs font-medium tracking-[0.18em] uppercase text-goldProse">
+      <a href="#invitation" class="block py-1 hover:text-goldChampagne">Invitation</a>
+      <a href="#countdown" class="block py-1 hover:text-goldChampagne">Countdown</a>
+      <a href="#festivities" class="block py-1 hover:text-goldChampagne">Festivities</a>
+      <a href="#venue" class="block py-1 hover:text-goldChampagne">Venue</a>
+      <a href="#rsvp" class="block py-1 hover:text-goldChampagne">RSVP</a>
+      <button id="replayDoorsMobileBtn" type="button" class="w-full text-left py-1.5 text-goldChampagne">
+        ✦ Replay Palace Doors
+      </button>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       MAIN ROYAL INVITATION SHELL (STRICTLY DARK MAROON, RED & GOLD)
+  ========================================================= -->
+  <main class="relative z-10 max-w-5xl mx-auto px-3 sm:px-6 py-6 sm:py-10 space-y-10 sm:space-y-14">
+
+    <!-- =======================================================
+         SECTION 1: HERO ROYAL INVITATION CARD (MUGHAL ARCHWAY)
+    ======================================================= -->
+    <section id="invitation" class="royal-frame rounded-3xl p-3 sm:p-6 relative overflow-hidden">
+      <!-- Rotating Gold Mandala Watermark -->
+      <svg class="mandala-spin absolute -top-28 left-1/2 -translate-x-1/2 w-[560px] h-[560px] opacity-[0.1] pointer-events-none" viewBox="0 0 200 200" fill="none">
+        <circle cx="100" cy="100" r="95" stroke="#E5C169" stroke-width="0.7" stroke-dasharray="3 3"/>
+        <circle cx="100" cy="100" r="78" stroke="#C89B3C" stroke-width="0.9"/>
+        <circle cx="100" cy="100" r="56" stroke="#E5C169" stroke-width="0.7"/>
+        <g stroke="#E5C169" stroke-width="0.8">
+          <path d="M100 5 L109 38 L100 58 L91 38 Z"/>
+          <path d="M100 195 L109 162 L100 142 L91 162 Z"/>
+          <path d="M5 100 L38 109 L58 100 L38 91 Z"/>
+          <path d="M195 100 L162 109 L142 100 L162 91 Z"/>
+          <path d="M33 33 L62 50 L72 72 L50 62 Z"/>
+          <path d="M167 167 L138 150 L128 128 L150 138 Z"/>
+          <path d="M167 33 L150 62 L128 72 L138 50 Z"/>
+          <path d="M33 167 L50 138 L72 128 L62 150 Z"/>
+        </g>
+      </svg>
+
+      <!-- Hanging Golden Jhumar Tassels -->
+      <div class="hidden sm:flex justify-between absolute inset-x-10 top-0 pointer-events-none z-10">
+        <div class="tassel-sway flex flex-col items-center">
+          <div class="w-[1.5px] h-16 bg-goldBurnished"></div>
+          <div class="w-3 h-3 rounded-full bg-crimsonImperial border border-goldChampagne"></div>
+          <div class="w-4 h-8 bg-gradient-to-b from-goldChampagne to-goldDeep rounded-b-full"></div>
+        </div>
+        <div class="tassel-sway flex flex-col items-center">
+          <div class="w-[1.5px] h-16 bg-goldBurnished"></div>
+          <div class="w-3 h-3 rounded-full bg-crimsonImperial border border-goldChampagne"></div>
+          <div class="w-4 h-8 bg-gradient-to-b from-goldChampagne to-goldDeep rounded-b-full"></div>
+        </div>
+      </div>
+
+      <!-- Double-Bordered Crimson & Gold Mughal Archway -->
+      <div class="relative z-10 max-w-2xl mx-auto rounded-t-[210px] sm:rounded-t-[250px] rounded-b-2xl p-2 bg-gradient-to-b from-crimsonImperial via-crimsonDark to-wineSurface border-2 border-goldBurnished shadow-2xl">
+        <div class="rounded-t-[202px] sm:rounded-t-[242px] rounded-b-xl p-1.5 bg-velvetMaroon border border-goldChampagne/55">
+          <div class="rounded-t-[194px] sm:rounded-t-[234px] rounded-b-lg px-5 sm:px-12 pt-12 sm:pt-16 pb-10 sm:pb-12 text-center border border-goldBurnished/60 shadow-inner" style="background: linear-gradient(180deg, #320510 0%, #1F030A 100%);">
+
+            <!-- Sacred Devanagari Invocations -->
+            <p class="font-hindi text-goldChampagne text-lg sm:text-xl tracking-wide">
+              ॥ श्री गणेशाय नमः ॥
+            </p>
+            <p class="font-hindi gold-foil text-2xl sm:text-4xl mt-1 tracking-wide">
+              ॥ शुभ विवाह ॥
+            </p>
+
+            <!-- Bespoke Iconic #KaShi Sculptural SVG Crest -->
+            <div class="my-5 flex justify-center">
+              <svg class="w-52 sm:w-60 h-auto" viewBox="0 0 260 88" fill="none" aria-label="#KaShi Royal Crest">
+                <defs>
+                  <linearGradient id="heroGoldFoil" x1="0" y1="0" x2="260" y2="88" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#F6E2A8"/>
+                    <stop offset="50%" stop-color="#D4AF37"/>
+                    <stop offset="100%" stop-color="#9A7122"/>
+                  </linearGradient>
+                </defs>
+                <!-- Lotus Crown -->
+                <path d="M130 4 C134 11 134 16 130 20 C126 16 126 11 130 4Z" fill="#F6E2A8"/>
+                <path d="M130 20 C121 18 117 13 119 8 C124 11 128 15 130 20Z" fill="#C89B3C"/>
+                <path d="M130 20 C139 18 143 13 141 8 C136 11 132 15 130 20Z" fill="#C89B3C"/>
+                <!-- Shirorekha Flourish Bar -->
+                <path d="M36 26 H224" stroke="url(#heroGoldFoil)" stroke-width="2" stroke-linecap="round"/>
+                <polygon points="32,26 36,22 40,26 36,30" fill="#9E1328" stroke="#F6E2A8" stroke-width="1"/>
+                <polygon points="220,26 224,22 228,26 224,30" fill="#9E1328" stroke="#F6E2A8" stroke-width="1"/>
+                <!-- Sculpted Wordmark -->
+                <text x="130" y="65" text-anchor="middle" fill="url(#heroGoldFoil)" font-family="Cormorant Garamond, Georgia, serif" font-size="45" font-weight="700" letter-spacing="1.5">#KaShi</text>
+                <!-- Diamond Filigree Underline -->
+                <path d="M62 78 H118 M142 78 H198" stroke="#C89B3C" stroke-width="1.2"/>
+                <polygon points="130,72 136,78 130,84 124,78" fill="#B8182E" stroke="#F6E2A8" stroke-width="1.2"/>
+              </svg>
+            </div>
+
+            <!-- Introductory Blessing Line -->
+            <p class="font-editorial italic text-base sm:text-lg text-goldProse/90 max-w-md mx-auto leading-relaxed">
+              With the heavenly blessings of Lord Ganesha and our elders, our families joyfully invite you to celebrate the sacred union of
+            </p>
+
+            <!-- Bride -->
+            <div class="mt-6">
+              <h1 class="font-editorial text-5xl sm:text-6xl font-semibold tracking-tight gold-foil leading-none">
+                Shipra
+              </h1>
+              <p class="mt-3 font-editorial italic text-base sm:text-lg text-goldMuted">
+                Beloved Daughter of
+              </p>
+              <p class="font-editorial text-lg sm:text-xl font-medium text-goldProse">
+                Shrimati Seema Malviya &amp; Shri Rabindra Kumar Malviya
+              </p>
+            </div>
+
+            <!-- Ornate Gold Ampersand -->
+            <div class="my-5 flex items-center justify-center gap-4">
+              <span class="w-14 h-[1px] bg-gradient-to-r from-transparent to-goldBurnished"></span>
+              <span class="font-ceremonial text-2xl sm:text-3xl text-goldChampagne font-semibold">&amp;</span>
+              <span class="w-14 h-[1px] bg-gradient-to-l from-transparent to-goldBurnished"></span>
+            </div>
+
+            <!-- Groom -->
+            <div>
+              <h1 class="font-editorial text-5xl sm:text-6xl font-semibold tracking-tight gold-foil leading-none">
+                Karan Kumar
+              </h1>
+              <p class="mt-3 font-editorial italic text-base sm:text-lg text-goldMuted">
+                Beloved Son of
+              </p>
+              <p class="font-editorial text-lg sm:text-xl font-medium text-goldProse">
+                Shrimati Pinky Singh &amp; Shri Shambhu Singh
+              </p>
+            </div>
+
+            <!-- Highlighted Imperial Crimson & Gold Date Ribbon -->
+            <div class="mt-8 inline-block w-full sm:w-auto rounded-2xl bg-gradient-to-r from-crimsonDark via-crimsonImperial to-crimsonDark border-2 border-goldBurnished px-6 py-4 shadow-2xl">
+              <p class="font-ceremonial text-sm sm:text-base font-semibold tracking-[0.16em] text-goldChampagne uppercase">
+                Monday, 19 April 2027
+              </p>
+              <p class="mt-1 font-editorial text-xl sm:text-2xl font-medium text-goldProse">
+                Shubh Vivah starts from <span class="text-goldChampagne font-semibold">9:00 PM</span>
+              </p>
+              <p class="mt-1 font-sans text-[11px] tracking-[0.18em] uppercase text-goldProse/85">
+                JAP-1 Ground, Doranda, Ranchi
+              </p>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Gold Filigree Section Divider -->
+    <div class="flex items-center justify-center gap-3 opacity-80">
+      <span class="w-24 sm:w-40 h-[1px] bg-gradient-to-r from-transparent to-goldBurnished"></span>
+      <span class="w-2.5 h-2.5 rotate-45 bg-crimsonImperial border border-goldChampagne"></span>
+      <span class="w-24 sm:w-40 h-[1px] bg-gradient-to-l from-transparent to-goldBurnished"></span>
+    </div>
+
+    <!-- =======================================================
+         SECTION 2: LIVE COUNTDOWN & CALENDAR EXPORT
+    ======================================================= -->
+    <section id="countdown" class="reveal royal-frame rounded-3xl p-5 sm:p-9 text-center relative overflow-hidden">
+      <div class="relative z-10 max-w-3xl mx-auto">
+        <p class="font-sans text-[11px] font-semibold tracking-[0.26em] uppercase text-goldMuted">
+          Counting Down to Forever • #KaShi
+        </p>
+        <h2 class="mt-2 font-editorial text-3xl sm:text-5xl font-semibold gold-foil">
+          Shubh Vivah Starts From 9:00 PM
+        </h2>
+        <p class="mt-1 font-editorial italic text-lg text-goldProse">
+          Monday, 19 April 2027 • JAP-1 Ground, Doranda, Ranchi
+        </p>
+
+        <!-- 4 Arch-Topped Dark Crimson-Maroon Counter Boxes -->
+        <div class="mt-8 grid grid-cols-4 gap-2.5 sm:gap-5">
+          <div class="rounded-t-[60px] rounded-b-xl bg-gradient-to-b from-wineRich to-velvetDeep border border-goldBurnished/70 py-5 px-2 shadow-inner">
+            <div id="cdDays" class="font-ceremonial text-2xl sm:text-4xl font-bold text-goldChampagne">000</div>
+            <div class="mt-1 font-sans text-[9px] sm:text-[11px] tracking-[0.18em] uppercase text-goldMuted">Days</div>
+          </div>
+          <div class="rounded-t-[60px] rounded-b-xl bg-gradient-to-b from-crimsonDark/80 to-velvetDeep border border-goldBurnished/70 py-5 px-2 shadow-inner">
+            <div id="cdHours" class="font-ceremonial text-2xl sm:text-4xl font-bold text-goldChampagne">00</div>
+            <div class="mt-1 font-sans text-[9px] sm:text-[11px] tracking-[0.18em] uppercase text-goldMuted">Hours</div>
+          </div>
+          <div class="rounded-t-[60px] rounded-b-xl bg-gradient-to-b from-wineRich to-velvetDeep border border-goldBurnished/70 py-5 px-2 shadow-inner">
+            <div id="cdMins" class="font-ceremonial text-2xl sm:text-4xl font-bold text-goldChampagne">00</div>
+            <div class="mt-1 font-sans text-[9px] sm:text-[11px] tracking-[0.18em] uppercase text-goldMuted">Minutes</div>
+          </div>
+          <div class="rounded-t-[60px] rounded-b-xl bg-gradient-to-b from-crimsonDark/80 to-velvetDeep border border-goldBurnished/70 py-5 px-2 shadow-inner">
+            <div id="cdSecs" class="font-ceremonial text-2xl sm:text-4xl font-bold text-goldChampagne">00</div>
+            <div class="mt-1 font-sans text-[9px] sm:text-[11px] tracking-[0.18em] uppercase text-goldMuted">Seconds</div>
+          </div>
+        </div>
+
+        <!-- Calendar Action Buttons -->
+        <div class="mt-8 flex flex-wrap items-center justify-center gap-3 sm:gap-4">
+          <a id="googleCalBtn" target="_blank" rel="noopener" class="btn-gold-foil inline-flex items-center gap-2 px-6 py-3 rounded-full font-sans text-xs font-semibold tracking-[0.15em] uppercase hover:scale-[1.02] transition">
+            <span>Add to Google Calendar</span>
+          </a>
+          <button id="downloadIcsBtn" type="button" class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-crimsonDark/70 border border-goldBurnished text-goldChampagne font-sans text-xs font-semibold tracking-[0.15em] uppercase hover:bg-crimsonImperial/80 transition">
+            <span>Download .ICS Reminder</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Gold Filigree Section Divider -->
+    <div class="flex items-center justify-center gap-3 opacity-80">
+      <span class="w-24 sm:w-40 h-[1px] bg-gradient-to-r from-transparent to-goldBurnished"></span>
+      <span class="w-2.5 h-2.5 rotate-45 bg-crimsonImperial border border-goldChampagne"></span>
+      <span class="w-24 sm:w-40 h-[1px] bg-gradient-to-l from-transparent to-goldBurnished"></span>
+    </div>
+
+    <!-- =======================================================
+         SECTION 3: WEDDING FESTIVITIES (4 DARK JHAROKHA CARDS)
+    ======================================================= -->
+    <section id="festivities" class="reveal space-y-7">
+      <div class="text-center">
+        <p class="font-sans text-[11px] font-semibold tracking-[0.26em] uppercase text-goldMuted">
+          Auspicious Celebrations
+        </p>
+        <h2 class="mt-1 font-editorial text-4xl sm:text-5xl font-semibold gold-foil">
+          Wedding Festivities
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+        <!-- 1. Mata Pujan -->
+        <article class="jharokha-card p-1.5 bg-gradient-to-b from-goldBurnished/80 via-crimsonDark to-goldDeep/60 shadow-2xl">
+          <div class="jharokha-card h-full px-6 pt-10 pb-7 text-center border border-goldBurnished/50 flex flex-col items-center" style="background: linear-gradient(180deg, #3D0715 0%, #24040C 100%);">
+            <!-- Gold Diya & Kalash SVG -->
+            <div class="w-14 h-14 rounded-full bg-velvetObsidian/60 border border-goldBurnished/70 flex items-center justify-center shadow-inner">
+              <svg class="w-8 h-8" viewBox="0 0 64 64" fill="none">
+                <path d="M32 10 C37 18 37 24 32 28 C27 24 27 18 32 10Z" fill="#F3DC9B"/>
+                <path d="M14 34 Q32 42 50 34 Q46 50 32 50 Q18 50 14 34Z" stroke="#E5C169" stroke-width="2" fill="#7A0E22"/>
+                <ellipse cx="32" cy="34" rx="18" ry="3.5" fill="#C89B3C"/>
+              </svg>
+            </div>
+            <h3 class="mt-4 font-editorial text-3xl font-semibold text-goldChampagne">Mata Pujan</h3>
+            <div class="w-12 h-[1px] bg-goldBurnished/70 my-3"></div>
+            <p class="font-ceremonial text-xs font-semibold tracking-[0.16em] uppercase text-goldBright">
+              Sunday, 18 April 2027
+            </p>
+            <p class="mt-1 font-editorial text-2xl font-medium text-goldProse">10:00 AM</p>
+            <p class="mt-1 font-editorial italic text-base text-goldMuted">Khukuri Niwas, JAP-1</p>
+            <div class="mt-auto pt-5">
+              <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-velvetObsidian/80 border border-goldBurnished/60 font-sans text-[11px] font-medium text-goldProse">
+                <span class="w-3.5 h-3.5 rounded-full bg-gradient-to-br from-crimsonImperial to-goldBright border border-goldChampagne/70"></span>
+                Dress Code: Traditional Wear
+              </span>
+            </div>
+          </div>
+        </article>
+
+        <!-- 2. Haldi Ceremony -->
+        <article class="jharokha-card p-1.5 bg-gradient-to-b from-goldBurnished/80 via-crimsonDark to-goldDeep/60 shadow-2xl">
+          <div class="jharokha-card h-full px-6 pt-10 pb-7 text-center border border-goldBurnished/50 flex flex-col items-center" style="background: linear-gradient(180deg, #3D0715 0%, #24040C 100%);">
+            <!-- Gold Haldi Bowl SVG -->
+            <div class="w-14 h-14 rounded-full bg-velvetObsidian/60 border border-goldBurnished/70 flex items-center justify-center shadow-inner">
+              <svg class="w-8 h-8" viewBox="0 0 64 64" fill="none">
+                <circle cx="24" cy="25" r="6" fill="#E5C169"/>
+                <circle cx="40" cy="25" r="6" fill="#C89B3C"/>
+                <circle cx="32" cy="20" r="7" fill="#F3DC9B"/>
+                <path d="M14 32 H50 L44 50 H20 L14 32Z" fill="#7A0E22" stroke="#E5C169" stroke-width="2"/>
+                <path d="M18 39 H46" stroke="#F3DC9B" stroke-width="1.5"/>
+              </svg>
+            </div>
+            <h3 class="mt-4 font-editorial text-3xl font-semibold text-goldChampagne">Haldi Ceremony</h3>
+            <div class="w-12 h-[1px] bg-goldBurnished/70 my-3"></div>
+            <p class="font-ceremonial text-xs font-semibold tracking-[0.16em] uppercase text-goldBright">
+              Sunday, 18 April 2027
+            </p>
+            <p class="mt-1 font-editorial text-2xl font-medium text-goldProse">11:00 AM</p>
+            <p class="mt-1 font-editorial italic text-base text-goldMuted">Garden Lawns, JAP-1</p>
+            <div class="mt-auto pt-5">
+              <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-velvetObsidian/80 border border-goldBurnished/60 font-sans text-[11px] font-medium text-goldProse">
+                <span class="w-3.5 h-3.5 rounded-full bg-[#D9A726] border border-goldChampagne/70"></span>
+                Dress Code: Wear Yellow
+              </span>
+            </div>
+          </div>
+        </article>
+
+        <!-- 3. Mehendi -->
+        <article class="jharokha-card p-1.5 bg-gradient-to-b from-goldBurnished/80 via-crimsonDark to-goldDeep/60 shadow-2xl">
+          <div class="jharokha-card h-full px-6 pt-10 pb-7 text-center border border-goldBurnished/50 flex flex-col items-center" style="background: linear-gradient(180deg, #3D0715 0%, #24040C 100%);">
+            <!-- Gold Mehendi Paisley SVG -->
+            <div class="w-14 h-14 rounded-full bg-velvetObsidian/60 border border-goldBurnished/70 flex items-center justify-center shadow-inner">
+              <svg class="w-8 h-8" viewBox="0 0 64 64" fill="none">
+                <path d="M32 12 C44 12 50 24 46 38 C43 48 34 52 26 50 C18 48 16 38 22 28 C26 21 26 12 32 12Z" fill="#7A0E22" stroke="#E5C169" stroke-width="2"/>
+                <circle cx="33" cy="34" r="6" stroke="#F3DC9B" stroke-width="1.6"/>
+                <circle cx="33" cy="34" r="2" fill="#F3DC9B"/>
+              </svg>
+            </div>
+            <h3 class="mt-4 font-editorial text-3xl font-semibold text-goldChampagne">Mehendi</h3>
+            <div class="w-12 h-[1px] bg-goldBurnished/70 my-3"></div>
+            <p class="font-ceremonial text-xs font-semibold tracking-[0.16em] uppercase text-goldBright">
+              Sunday, 18 April 2027
+            </p>
+            <p class="mt-1 font-editorial text-2xl font-medium text-goldProse">6:00 PM</p>
+            <p class="mt-1 font-editorial italic text-base text-goldMuted">The Courtyard, JAP-1</p>
+            <div class="mt-auto pt-5">
+              <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-velvetObsidian/80 border border-goldBurnished/60 font-sans text-[11px] font-medium text-goldProse">
+                <span class="w-3.5 h-3.5 rounded-full bg-[#115E3C] border border-goldChampagne/70"></span>
+                Dress Code: Wear Green
+              </span>
+            </div>
+          </div>
+        </article>
+
+        <!-- 4. Baraat & Shubh Vivah (Featured Imperial Crimson Card) -->
+        <article class="jharokha-card p-2 bg-gradient-to-b from-goldChampagne via-goldBurnished to-goldDeep shadow-[0_0_35px_rgba(184,24,46,0.35)]">
+          <div class="jharokha-card h-full px-6 pt-10 pb-7 text-center border border-goldChampagne/70 flex flex-col items-center" style="background: linear-gradient(180deg, #7A0E22 0%, #3E0613 100%);">
+            <!-- Gold Royal Mandap SVG -->
+            <div class="w-14 h-14 rounded-full bg-velvetObsidian/65 border-2 border-goldChampagne flex items-center justify-center shadow-inner">
+              <svg class="w-8 h-8" viewBox="0 0 64 64" fill="none">
+                <path d="M12 24 L32 10 L52 24" stroke="#F3DC9B" stroke-width="2.5" stroke-linecap="round"/>
+                <path d="M18 24 V50 M46 24 V50 M12 50 H52" stroke="#E5C169" stroke-width="2.2" stroke-linecap="round"/>
+                <path d="M32 31 C36 36 36 42 32 46 C28 42 28 36 32 31Z" fill="#F3DC9B"/>
+                <circle cx="32" cy="21" r="3" fill="#E5C169"/>
+              </svg>
+            </div>
+            <h3 class="mt-4 font-editorial text-3xl font-semibold gold-foil">Baraat &amp; Shubh Vivah</h3>
+            <div class="w-14 h-[1px] bg-goldChampagne/80 my-3"></div>
+            <p class="font-ceremonial text-xs font-semibold tracking-[0.16em] uppercase text-goldChampagne">
+              Monday, 19 April 2027
+            </p>
+            <p class="mt-1 font-editorial text-xl font-medium text-goldProse">
+              Baraat 7:00 PM • <span class="text-goldChampagne font-semibold">Shubh Vivah starts from 9:00 PM</span>
+            </p>
+            <p class="mt-1 font-editorial italic text-base text-goldProse/85">JAP-1 Ground Mandap, Doranda, Ranchi</p>
+            <div class="mt-auto pt-5">
+              <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-velvetObsidian/85 border border-goldChampagne/75 font-sans text-[11px] font-medium text-goldChampagne">
+                <span class="w-3.5 h-3.5 rounded-full border border-goldChampagne" style="background: linear-gradient(135deg, #B8182E 50%, #E5C169 50%);"></span>
+                Dress Code: Red &amp; Gold
+              </span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Gold Filigree Section Divider -->
+    <div class="flex items-center justify-center gap-3 opacity-80">
+      <span class="w-24 sm:w-40 h-[1px] bg-gradient-to-r from-transparent to-goldBurnished"></span>
+      <span class="w-2.5 h-2.5 rotate-45 bg-crimsonImperial border border-goldChampagne"></span>
+      <span class="w-24 sm:w-40 h-[1px] bg-gradient-to-l from-transparent to-goldBurnished"></span>
+    </div>
+
+    <!-- =======================================================
+         SECTION 4: VENUE & DIRECTIONS (DARK MAROON & GOLD MAP)
+    ======================================================= -->
+    <section id="venue" class="reveal royal-frame rounded-3xl p-3 sm:p-5">
+      <div class="rounded-2xl overflow-hidden border border-goldBurnished/65 bg-velvetDeep">
+        <div class="grid grid-cols-1 md:grid-cols-2">
+          <!-- Dark-Mode Maroon, Crimson & Gold Architectural Map -->
+          <div class="relative min-h-[250px] bg-velvetObsidian border-b md:border-b-0 md:border-r border-goldBurnished/45">
+            <svg class="w-full h-full object-cover" viewBox="0 0 440 260" preserveAspectRatio="xMidYMid slice">
+              <rect width="440" height="260" fill="#1C0309"/>
+              <!-- Subtle Gold Grid -->
+              <path d="M0 65 H440 M0 130 H440 M0 195 H440 M110 0 V260 M220 0 V260 M330 0 V260" stroke="#C89B3C" stroke-opacity="0.12" stroke-width="1"/>
+              <!-- Golden Road Lines -->
+              <path d="M0 72 Q150 98 280 56 T440 82" stroke="#C89B3C" stroke-opacity="0.45" stroke-width="8" fill="none"/>
+              <path d="M85 0 Q105 130 70 260" stroke="#C89B3C" stroke-opacity="0.35" stroke-width="6" fill="none"/>
+              <path d="M335 0 Q315 120 355 260" stroke="#C89B3C" stroke-opacity="0.35" stroke-width="6" fill="none"/>
+              <path d="M0 190 Q220 165 440 200" stroke="#F3DC9B" stroke-opacity="0.6" stroke-width="2" stroke-dasharray="7 5" fill="none"/>
+              <!-- JAP-1 Ground Campus Block -->
+              <rect x="148" y="76" width="144" height="94" rx="18" fill="#480818" stroke="#D4AF37" stroke-width="1.5"/>
+              <text x="220" y="156" text-anchor="middle" fill="#F3DC9B" font-family="Cinzel, serif" font-size="10" font-weight="600" letter-spacing="1.5">JAP-1 GROUND</text>
+              <!-- Subtle Gold Compass Rose -->
+              <g transform="translate(396, 42)" opacity="0.65">
+                <circle cx="0" cy="0" r="16" stroke="#C89B3C" stroke-width="1" fill="none"/>
+                <polygon points="0,-13 3,0 0,13 -3,0" fill="#E5C169"/>
+                <polygon points="-13,0 0,-3 13,0 0,3" fill="#9C7222"/>
+              </g>
+              <!-- Pulsing Gold & Crimson Location Pin -->
+              <g transform="translate(220, 114)">
+                <circle cx="0" cy="0" r="24" fill="#E5C169" fill-opacity="0.18">
+                  <animate attributeName="r" values="15;28;15" dur="2.2s" repeatCount="indefinite"/>
+                  <animate attributeName="fill-opacity" values="0.32;0.05;0.32" dur="2.2s" repeatCount="indefinite"/>
+                </circle>
+                <path d="M0 -24 C-10 -24 -17 -16 -17 -7 C-17 5 0 18 0 18 C0 18 17 5 17 -7 C17 -16 10 -24 0 -24Z" fill="#B8182E" stroke="#F3DC9B" stroke-width="2"/>
+                <circle cx="0" cy="-8" r="5" fill="#F3DC9B"/>
+              </g>
+            </svg>
+          </div>
+
+          <!-- Venue Details & Actions -->
+          <div class="p-6 sm:p-8 flex flex-col justify-center text-center md:text-left bg-gradient-to-b from-wineSurface to-velvetDeep">
+            <p class="font-sans text-[11px] font-semibold tracking-[0.24em] uppercase text-goldMuted">
+              Venue &amp; Directions
+            </p>
+            <h2 class="mt-2 font-editorial text-3xl sm:text-4xl font-semibold gold-foil">
+              JAP-1 Ground, Doranda
+            </h2>
+            <p class="mt-2 font-editorial text-lg text-goldProse">
+              JAP-1 Ground, Doranda, Ranchi, Jharkhand
+            </p>
+            <p class="mt-1 font-sans text-xs text-goldChampagne font-medium">
+              Monday, 19 April 2027 • Shubh Vivah starts from 9:00 PM
+            </p>
+
+            <div class="mt-6 flex flex-wrap justify-center md:justify-start gap-3">
+              <a href="https://www.google.com/maps/search/?api=1&query=JAP-1+Ground+Doranda+Ranchi+Jharkhand" target="_blank" rel="noopener" class="btn-gold-foil inline-flex items-center gap-2 px-5 py-2.5 rounded-full font-sans text-xs font-semibold tracking-[0.14em] uppercase hover:scale-[1.02] transition">
+                <span>Open in Google Maps</span>
+              </a>
+              <button id="copyAddressBtn" type="button" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-crimsonDark/60 border border-goldBurnished text-goldChampagne font-sans text-xs font-semibold tracking-[0.14em] uppercase hover:bg-crimsonImperial/70 transition">
+                <span>Copy Address</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Gold Filigree Section Divider -->
+    <div class="flex items-center justify-center gap-3 opacity-80">
+      <span class="w-24 sm:w-40 h-[1px] bg-gradient-to-r from-transparent to-goldBurnished"></span>
+      <span class="w-2.5 h-2.5 rotate-45 bg-crimsonImperial border border-goldChampagne"></span>
+      <span class="w-24 sm:w-40 h-[1px] bg-gradient-to-l from-transparent to-goldBurnished"></span>
+    </div>
+
+    <!-- =======================================================
+         SECTION 5: INTERACTIVE RSVP FORM & DUAL HOST CARDS
+    ======================================================= -->
+    <section id="rsvp" class="reveal royal-frame rounded-3xl p-3 sm:p-6">
+      <div class="rounded-2xl border border-goldBurnished/65 bg-gradient-to-b from-wineSurface via-velvetMaroon to-velvetDeep p-6 sm:p-10 max-w-3xl mx-auto">
+        <div class="text-center">
+          <p class="font-sans text-[11px] font-semibold tracking-[0.26em] uppercase text-goldMuted">
+            RSVP &amp; Warm Blessings
+          </p>
+          <h2 class="mt-1 font-editorial text-4xl sm:text-5xl font-semibold gold-foil">
+            Grace Us With Your Presence
+          </h2>
+          <p class="mt-2 font-editorial italic text-lg text-goldProse/90">
+            Kindly confirm your attendance so we may welcome you warmly.
+          </p>
+        </div>
+
+        <!-- Dark Maroon & Gold RSVP Form -->
+        <form id="rsvpForm" class="mt-8 space-y-5">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="guestName" class="block font-sans text-[11px] font-medium tracking-[0.16em] uppercase text-goldChampagne mb-1.5">
+                Full Name *
+              </label>
+              <input id="guestName" type="text" required placeholder="Enter your full name" class="w-full rounded-xl border border-goldBurnished/60 bg-[#26040C] px-4 py-3 font-sans text-sm text-goldChampagne placeholder:text-goldMuted/60 focus:outline-none focus:border-goldChampagne focus:ring-1 focus:ring-goldChampagne" />
+            </div>
+            <div>
+              <label for="guestCount" class="block font-sans text-[11px] font-medium tracking-[0.16em] uppercase text-goldChampagne mb-1.5">
+                Number of Guests
+              </label>
+              <select id="guestCount" class="w-full rounded-xl border border-goldBurnished/60 bg-[#26040C] px-4 py-3 font-sans text-sm text-goldChampagne focus:outline-none focus:border-goldChampagne focus:ring-1 focus:ring-goldChampagne">
+                <option value="1">1 Guest</option>
+                <option value="2" selected>2 Guests</option>
+                <option value="3">3 Guests</option>
+                <option value="4">4 Guests</option>
+                <option value="5">5 Guests</option>
+                <option value="6+">6+ Guests</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Attendance Radio Toggle -->
+          <div>
+            <span class="block font-sans text-[11px] font-medium tracking-[0.16em] uppercase text-goldChampagne mb-2">
+              Will You Attend?
+            </span>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <label class="flex items-center gap-3 rounded-xl border border-goldBurnished/55 bg-[#26040C] px-4 py-3 cursor-pointer hover:border-goldChampagne transition">
+                <input type="radio" name="attendance" value="Joyfully Accepts" checked class="accent-[#D4AF37] w-4 h-4" />
+                <span class="font-sans text-sm text-goldProse">Joyfully Accepts</span>
+              </label>
+              <label class="flex items-center gap-3 rounded-xl border border-goldBurnished/55 bg-[#26040C] px-4 py-3 cursor-pointer hover:border-goldChampagne transition">
+                <input type="radio" name="attendance" value="Regretfully Declines" class="accent-[#D4AF37] w-4 h-4" />
+                <span class="font-sans text-sm text-goldProse">Regretfully Declines</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Events Attending Checkboxes -->
+          <div>
+            <span class="block font-sans text-[11px] font-medium tracking-[0.16em] uppercase text-goldChampagne mb-2">
+              Festivities You Plan to Attend
+            </span>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <label class="flex items-center gap-2.5 rounded-xl border border-goldBurnished/45 bg-[#26040C] px-3.5 py-2.5 cursor-pointer text-xs font-medium text-goldProse">
+                <input type="checkbox" name="events" value="Mata Pujan" checked class="accent-[#D4AF37]" />
+                <span>Mata Pujan (18 Apr • 10:00 AM)</span>
+              </label>
+              <label class="flex items-center gap-2.5 rounded-xl border border-goldBurnished/45 bg-[#26040C] px-3.5 py-2.5 cursor-pointer text-xs font-medium text-goldProse">
+                <input type="checkbox" name="events" value="Haldi Ceremony" checked class="accent-[#D4AF37]" />
+                <span>Haldi Ceremony (18 Apr • 11:00 AM)</span>
+              </label>
+              <label class="flex items-center gap-2.5 rounded-xl border border-goldBurnished/45 bg-[#26040C] px-3.5 py-2.5 cursor-pointer text-xs font-medium text-goldProse">
+                <input type="checkbox" name="events" value="Mehendi" checked class="accent-[#D4AF37]" />
+                <span>Mehendi (18 Apr • 6:00 PM)</span>
+              </label>
+              <label class="flex items-center gap-2.5 rounded-xl border border-goldBurnished/45 bg-[#26040C] px-3.5 py-2.5 cursor-pointer text-xs font-medium text-goldProse">
+                <input type="checkbox" name="events" value="Baraat & Shubh Vivah (9:00 PM)" checked class="accent-[#D4AF37]" />
+                <span>Baraat &amp; Shubh Vivah (19 Apr • 9:00 PM)</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Warm Blessings Textarea -->
+          <div>
+            <label for="guestMessage" class="block font-sans text-[11px] font-medium tracking-[0.16em] uppercase text-goldChampagne mb-1.5">
+              Warm Blessings &amp; Message
+            </label>
+            <textarea id="guestMessage" rows="3" placeholder="Share your blessings for Shipra & Karan..." class="w-full rounded-xl border border-goldBurnished/60 bg-[#26040C] px-4 py-3 font-sans text-sm text-goldChampagne placeholder:text-goldMuted/60 focus:outline-none focus:border-goldChampagne focus:ring-1 focus:ring-goldChampagne"></textarea>
+          </div>
+
+          <div class="text-center pt-2">
+            <button type="submit" class="btn-gold-foil inline-flex items-center justify-center px-9 py-3.5 rounded-full font-sans text-xs font-bold tracking-[0.2em] uppercase hover:scale-[1.02] active:scale-[0.98] transition">
+              Confirm RSVP
+            </button>
+          </div>
+        </form>
+
+        <!-- Ornate Confirmation Panel (Shown after Submit) -->
+        <div id="rsvpConfirmPanel" class="hidden mt-8 rounded-2xl border-2 border-goldBurnished bg-gradient-to-b from-crimsonDark/55 to-velvetObsidian p-6 text-center space-y-4">
+          <p class="font-hindi text-goldChampagne text-xl">॥ धन्यवाद ॥</p>
+          <h3 id="rsvpConfirmTitle" class="font-editorial text-3xl font-semibold gold-foil">Thank You!</h3>
+          <p id="rsvpConfirmSummary" class="font-editorial text-lg text-goldProse"></p>
+          <div class="pt-2 flex flex-wrap justify-center gap-3">
+            <a id="waForwardAbhigyan" target="_blank" rel="noopener" class="btn-gold-foil px-5 py-2.5 rounded-full font-sans text-[11px] font-bold tracking-[0.14em] uppercase">
+              Send via WhatsApp to Abhigyan
+            </a>
+            <a id="waForwardPrashant" target="_blank" rel="noopener" class="px-5 py-2.5 rounded-full bg-crimsonImperial border border-goldBurnished text-goldChampagne font-sans text-[11px] font-semibold tracking-[0.14em] uppercase">
+              Send via WhatsApp to Prashant
+            </a>
+          </div>
+        </div>
+
+        <!-- Divider -->
+        <div class="my-9 flex items-center justify-center gap-4">
+          <span class="w-16 h-[1px] bg-goldBurnished/60"></span>
+          <span class="font-sans text-[10px] font-semibold tracking-[0.24em] uppercase text-goldMuted">RSVP Host Contacts</span>
+          <span class="w-16 h-[1px] bg-goldBurnished/60"></span>
+        </div>
+
+        <!-- 2-Column RSVP Host Contact Cards -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+          <!-- Host 1: Abhigyan Anand -->
+          <div class="rounded-2xl bg-gradient-to-b from-wineRich/80 to-velvetObsidian border border-goldBurnished/70 p-5 text-center shadow-lg">
+            <p class="font-sans text-[10px] font-semibold tracking-[0.22em] uppercase text-goldMuted">RSVP Host</p>
+            <h3 class="mt-1 font-editorial text-2xl font-semibold text-goldChampagne">Abhigyan Anand</h3>
+            <p class="mt-1 font-ceremonial text-sm font-semibold text-goldProse tracking-wider">+91 77399 28140</p>
+            <div class="mt-4 flex flex-wrap justify-center gap-2">
+              <a href="tel:+917739928140" class="px-3.5 py-2 rounded-full bg-crimsonImperial border border-goldBurnished/70 text-goldChampagne font-sans text-[11px] font-semibold hover:bg-crimsonSindoor transition">
+                Call
+              </a>
+              <button type="button" data-copy="+91 77399 28140" class="copy-num-btn px-3.5 py-2 rounded-full bg-velvetMaroon border border-goldBurnished/70 text-goldProse font-sans text-[11px] font-semibold hover:border-goldChampagne transition">
+                Copy Number
+              </button>
+              <a href="https://wa.me/917739928140?text=Namaste%20Abhigyan%2C%20we%20are%20delighted%20to%20RSVP%20for%20Shipra%20%26%20Karan%20Kumar%27s%20Wedding%20(%23KaShi)!" target="_blank" rel="noopener" class="btn-gold-foil px-3.5 py-2 rounded-full font-sans text-[11px] font-bold">
+                WhatsApp RSVP
+              </a>
+            </div>
+          </div>
+
+          <!-- Host 2: Prashant Kumar Singh -->
+          <div class="rounded-2xl bg-gradient-to-b from-wineRich/80 to-velvetObsidian border border-goldBurnished/70 p-5 text-center shadow-lg">
+            <p class="font-sans text-[10px] font-semibold tracking-[0.22em] uppercase text-goldMuted">RSVP Host</p>
+            <h3 class="mt-1 font-editorial text-2xl font-semibold text-goldChampagne">Prashant Kumar Singh</h3>
+            <p class="mt-1 font-ceremonial text-sm font-semibold text-goldProse tracking-wider">+91 62006 64537</p>
+            <div class="mt-4 flex flex-wrap justify-center gap-2">
+              <a href="tel:+916200664537" class="px-3.5 py-2 rounded-full bg-crimsonImperial border border-goldBurnished/70 text-goldChampagne font-sans text-[11px] font-semibold hover:bg-crimsonSindoor transition">
+                Call
+              </a>
+              <button type="button" data-copy="+91 62006 64537" class="copy-num-btn px-3.5 py-2 rounded-full bg-velvetMaroon border border-goldBurnished/70 text-goldProse font-sans text-[11px] font-semibold hover:border-goldChampagne transition">
+                Copy Number
+              </button>
+              <a href="https://wa.me/916200664537?text=Namaste%20Prashant%2C%20we%20are%20delighted%20to%20RSVP%20for%20Shipra%20%26%20Karan%20Kumar%27s%20Wedding%20(%23KaShi)!" target="_blank" rel="noopener" class="btn-gold-foil px-3.5 py-2 rounded-full font-sans text-[11px] font-bold">
+                WhatsApp RSVP
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         FOOTER
+    ======================================================= -->
+    <footer class="text-center pb-16 pt-4 space-y-3 text-goldProse/85">
+      <div class="flex items-center justify-center gap-3 opacity-75">
+        <span class="w-16 h-[1px] bg-gradient-to-r from-transparent to-goldBurnished"></span>
+        <span class="text-goldChampagne text-xs">✦</span>
+        <span class="w-16 h-[1px] bg-gradient-to-l from-transparent to-goldBurnished"></span>
+      </div>
+      <div class="font-editorial text-3xl font-semibold gold-foil">#KaShi</div>
+      <p class="font-editorial italic text-lg text-goldProse">
+        Shipra &amp; Karan Kumar • 19 April 2027 • Ranchi
+      </p>
+      <div>
+        <button id="replayDoorsFooterBtn" type="button" class="mt-1 px-4 py-1.5 rounded-full border border-goldBurnished/55 text-goldChampagne font-sans text-[11px] font-medium tracking-[0.18em] uppercase hover:bg-crimsonDark/45 transition">
+          Replay Palace Doors
+        </button>
+      </div>
+    </footer>
+  </main>
+
+  <!-- =========================================================
+       FLOATING SHEHNAI AUDIO TOGGLE BUTTON
+  ========================================================= -->
+  <button id="shehnaiBtn" type="button" aria-label="Play or mute Shehnai music" class="fixed bottom-5 right-5 z-50 flex items-center gap-2.5 px-4 py-3 rounded-full bg-gradient-to-r from-crimsonDark via-crimsonImperial to-crimsonDark text-goldChampagne border-2 border-goldBurnished shadow-2xl hover:scale-[1.03] active:scale-[0.97] transition">
+    <span id="eqBars" class="flex items-end gap-[2.5px] h-3.5">
+      <span class="w-[2.5px] h-1.5 bg-goldChampagne rounded-full"></span>
+      <span class="w-[2.5px] h-2.5 bg-goldChampagne rounded-full"></span>
+      <span class="w-[2.5px] h-1.5 bg-goldChampagne rounded-full"></span>
+    </span>
+    <span id="shehnaiBtnLabel" class="font-sans text-xs font-semibold tracking-[0.14em] uppercase">Play Shehnai</span>
+  </button>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-20 left-1/2 -translate-x-1/2 z-[100] px-5 py-2.5 rounded-full bg-velvetObsidian text-goldChampagne border border-goldBurnished font-sans text-xs font-medium shadow-2xl opacity-0 pointer-events-none transition-all duration-300 translate-y-3 whitespace-nowrap"></div>
+
+  <script>
+    /* =========================================================
+       1. FLOATING GOLDEN STARDUST MOTES CANVAS
+    ========================================================= */
+    (function initStardust() {
+      const canvas = document.getElementById('stardustCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      let w, h;
+
+      function resize() {
+        w = canvas.width = window.innerWidth;
+        h = canvas.height = window.innerHeight;
+      }
+      resize();
+      window.addEventListener('resize', resize);
+
+      const motes = Array.from({ length: 34 }, () => ({
+        x: Math.random() * window.innerWidth,
+        y: Math.random() * window.innerHeight,
+        r: 0.8 + Math.random() * 1.8,
+        vy: -0.15 - Math.random() * 0.35,
+        vx: (Math.random() - 0.5) * 0.25,
+        alpha: 0.2 + Math.random() * 0.5
+      }));
+
+      function animate() {
+        ctx.clearRect(0, 0, w, h);
+        for (const m of motes) {
+          m.x += m.vx;
+          m.y += m.vy;
+          if (m.y < -10) { m.y = h + 10; m.x = Math.random() * w; }
+          if (m.x < -10) m.x = w + 10;
+          if (m.x > w + 10) m.x = -10;
+          ctx.beginPath();
+          ctx.arc(m.x, m.y, m.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(243, 220, 155, ${m.alpha})`;
+          ctx.fill();
+        }
+        requestAnimationFrame(animate);
+      }
+      animate();
+    })();
+
+    /* =========================================================
+       2. TOAST HELPER & CLIPBOARD FALLBACK
+    ========================================================= */
+    const toastEl = document.getElementById('toast');
+    function showToast(message) {
+      toastEl.textContent = message;
+      toastEl.classList.remove('opacity-0', 'translate-y-3');
+      toastEl.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(toastEl._timer);
+      toastEl._timer = setTimeout(() => {
+        toastEl.classList.remove('opacity-100', 'translate-y-0');
+        toastEl.classList.add('opacity-0', 'translate-y-3');
+      }, 2800);
+    }
+
+    function copyTextToClipboard(text, label) {
+      const tempInput = document.createElement('textarea');
+      tempInput.value = text;
+      tempInput.setAttribute('readonly', '');
+      tempInput.style.position = 'fixed';
+      tempInput.style.opacity = '0';
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      try {
+        document.execCommand('copy');
+        showToast(label || 'Copied to clipboard!');
+      } catch (err) {
+        showToast(text);
+      }
+      document.body.removeChild(tempInput);
+    }
+
+    /* =========================================================
+       3. HTML5 REPEATING SHEHNAI AUDIO PLAYER
+    ========================================================= */
+    const shehnaiAudio = document.getElementById('shehnaiAudio');
+    const shehnaiBtn = document.getElementById('shehnaiBtn');
+    const shehnaiBtnLabel = document.getElementById('shehnaiBtnLabel');
+    const eqBars = document.getElementById('eqBars');
+    let isAudioPlaying = false;
+
+    function updateAudioUI(playing) {
+      isAudioPlaying = playing;
+      shehnaiBtnLabel.textContent = playing ? 'Mute Shehnai' : 'Play Shehnai';
+      eqBars.classList.toggle('eq-active', playing);
+    }
+
+    function playShehnai() {
+      if (!shehnaiAudio) return;
+      shehnaiAudio.loop = true;
+      shehnaiAudio.muted = false;
+      const playPromise = shehnaiAudio.play();
+      if (playPromise !== undefined) {
+        playPromise
+          .then(() => updateAudioUI(true))
+          .catch(() => {
+            updateAudioUI(false);
+            showToast('Place shehnai.mp3 in the same folder to play music.');
+          });
+      }
+    }
+
+    function muteShehnai() {
+      if (!shehnaiAudio) return;
+      shehnaiAudio.pause();
+      shehnaiAudio.muted = true;
+      updateAudioUI(false);
+    }
+
+    if (shehnaiBtn) {
+      shehnaiBtn.addEventListener('click', () => {
+        if (isAudioPlaying) muteShehnai();
+        else playShehnai();
+      });
+    }
+
+    /* =========================================================
+       4. 3D ROYAL PALACE DOORS REVEAL & REPLAY
+    ========================================================= */
+    const doorOverlay = document.getElementById('doorOverlay');
+    const doorStage = document.getElementById('doorStage');
+
+    function openPalaceDoors() {
+      if (doorStage.classList.contains('doors-open')) return;
+      doorStage.classList.add('doors-open');
+      playShehnai();
+      setTimeout(() => {
+        doorOverlay.classList.add('is-hidden');
+      }, 1100);
+    }
+
+    function replayPalaceDoors() {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      doorOverlay.classList.remove('is-hidden');
+      doorStage.classList.remove('doors-open');
+    }
+
+    if (doorStage) {
+      doorStage.addEventListener('click', openPalaceDoors);
+    }
+    ['replayDoorsNavBtn', 'replayDoorsMobileBtn', 'replayDoorsFooterBtn'].forEach((id) => {
+      const btn = document.getElementById(id);
+      if (btn) btn.addEventListener('click', replayPalaceDoors);
+    });
+
+    /* =========================================================
+       5. MOBILE NAVIGATION MENU
+    ========================================================= */
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    if (mobileMenuBtn && mobileMenu) {
+      mobileMenuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+      mobileMenu.querySelectorAll('a, button').forEach((el) => {
+        el.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+      });
+    }
+
+    /* =========================================================
+       6. LIVE COUNTDOWN TO 19 APRIL 2027, 9:00 PM IST
+    ========================================================= */
+    const targetTime = new Date('2027-04-19T21:00:00+05:30').getTime();
+
+    function updateCountdown() {
+      const now = Date.now();
+      const diff = Math.max(0, targetTime - now);
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const mins = Math.floor((diff / (1000 * 60)) % 60);
+      const secs = Math.floor((diff / 1000) % 60);
+
+      document.getElementById('cdDays').textContent = String(days).padStart(2, '0');
+      document.getElementById('cdHours').textContent = String(hours).padStart(2, '0');
+      document.getElementById('cdMins').textContent = String(mins).padStart(2, '0');
+      document.getElementById('cdSecs').textContent = String(secs).padStart(2, '0');
+    }
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    /* =========================================================
+       7. GOOGLE CALENDAR & .ICS DOWNLOAD (9:00 PM IST = 15:30 UTC)
+    ========================================================= */
+    const calTitle = encodeURIComponent('Shipra & Karan Kumar (#KaShi) — Shubh Vivah');
+    const calDates = '20270419T153000Z/20270419T203000Z';
+    const calLoc = encodeURIComponent('JAP-1 Ground, Doranda, Ranchi, Jharkhand');
+    const calDesc = encodeURIComponent(
+      'Shubh Vivah of Shipra & Karan Kumar (#KaShi). Baraat at 7:00 PM, Shubh Vivah starts from 9:00 PM at JAP-1 Ground, Doranda, Ranchi. RSVP: Abhigyan Anand (+91 77399 28140) & Prashant Kumar Singh (+91 62006 64537).'
+    );
+    const googleCalBtn = document.getElementById('googleCalBtn');
+    if (googleCalBtn) {
+      googleCalBtn.href = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${calTitle}&dates=${calDates}&location=${calLoc}&details=${calDesc}`;
+    }
+
+    const downloadIcsBtn = document.getElementById('downloadIcsBtn');
+    if (downloadIcsBtn) {
+      downloadIcsBtn.addEventListener('click', () => {
+        const icsContent = [
+          'BEGIN:VCALENDAR',
+          'VERSION:2.0',
+          'PRODID:-//KaShi Wedding//Invitation//EN',
+          'BEGIN:VEVENT',
+          'UID:kashi-wedding-20270419@invitation',
+          'DTSTAMP:20261205T133000Z',
+          'DTSTART:20270419T153000Z',
+          'DTEND:20270419T203000Z',
+          'SUMMARY:Shipra & Karan Kumar (#KaShi) - Shubh Vivah',
+          'LOCATION:JAP-1 Ground, Doranda, Ranchi, Jharkhand',
+          'DESCRIPTION:Baraat at 7:00 PM, Shubh Vivah starts from 9:00 PM. RSVP: Abhigyan Anand (+91 77399 28140) & Prashant Kumar Singh (+91 62006 64537).',
+          'END:VEVENT',
+          'END:VCALENDAR'
+        ].join('\r\n');
+
+        const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = 'Shipra_Karan_KaShi_Wedding.ics';
+        link.click();
+        URL.revokeObjectURL(url);
+        showToast('Wedding reminder (.ics) downloaded!');
+      });
+    }
+
+    /* =========================================================
+       8. COPY ADDRESS, COPY HOST NUMBERS & RSVP CONFIRMATION
+    ========================================================= */
+    const copyAddressBtn = document.getElementById('copyAddressBtn');
+    if (copyAddressBtn) {
+      copyAddressBtn.addEventListener('click', () => {
+        copyTextToClipboard('JAP-1 Ground, Doranda, Ranchi, Jharkhand', 'Venue address copied!');
+      });
+    }
+
+    document.querySelectorAll('.copy-num-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const num = btn.getAttribute('data-copy');
+        copyTextToClipboard(num, `Copied ${num}`);
+      });
+    });
+
+    const rsvpForm = document.getElementById('rsvpForm');
+    const rsvpConfirmPanel = document.getElementById('rsvpConfirmPanel');
+    const rsvpConfirmTitle = document.getElementById('rsvpConfirmTitle');
+    const rsvpConfirmSummary = document.getElementById('rsvpConfirmSummary');
+    const waForwardAbhigyan = document.getElementById('waForwardAbhigyan');
+    const waForwardPrashant = document.getElementById('waForwardPrashant');
+
+    if (rsvpForm) {
+      rsvpForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('guestName').value.trim();
+        if (!name) return;
+        const guests = document.getElementById('guestCount').value;
+        const attendance = rsvpForm.querySelector('input[name="attendance"]:checked').value;
+        const selectedEvents = Array.from(rsvpForm.querySelectorAll('input[name="events"]:checked')).map((cb) => cb.value);
+        const message = document.getElementById('guestMessage').value.trim();
+
+        const summary = `${name} (${guests} guest${guests === '1' ? '' : 's'}) — ${attendance}${selectedEvents.length ? ' for ' + selectedEvents.join(', ') : ''}.`;
+        rsvpConfirmTitle.textContent = `Thank You, ${name}!`;
+        rsvpConfirmSummary.textContent = summary;
+
+        const waText = encodeURIComponent(
+          `Namaste! RSVP for Shipra & Karan Kumar's Wedding (#KaShi):\nName: ${name}\nStatus: ${attendance}\nGuests: ${guests}\nFestivities: ${selectedEvents.join(', ') || 'None selected'}${message ? '\nBlessings: ' + message : ''}`
+        );
+        waForwardAbhigyan.href = `https://wa.me/917739928140?text=${waText}`;
+        waForwardPrashant.href = `https://wa.me/916200664537?text=${waText}`;
+
+        rsvpConfirmPanel.classList.remove('hidden');
+        rsvpConfirmPanel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        showToast(`RSVP confirmed for ${name}!`);
+      });
+    }
+
+    /* =========================================================
+       9. SCROLL REVEAL OBSERVER
+    ========================================================= */
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) entry.target.classList.add('visible');
+        });
+      },
+      { threshold: 0.12 }
+    );
+    document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+  </script>
+</body>
+</html>
